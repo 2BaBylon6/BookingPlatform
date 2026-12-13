@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/AuthService/">
+    <Project Path="AuthService/AuthService.API/AuthService.API.csproj" />
+  </Folder>
+  <Folder Name="/AuthService/AuthService.Application/">
+    <Project Path="AuthService/AuthService.Application/Application.csproj" />
+  </Folder>
+  <Folder Name="/AuthService/AuthService.Domain/">
+    <Project Path="AuthService/AuthService.Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/AuthService/AuthService.Infrastructure/">
+    <Project Path="AuthService/AuthService.Infrastructure/Infrastructure.csproj" />
+  </Folder>
+  <Project Path="BookingPlatform/BookingPlatform.csproj" />
+</Solution>
