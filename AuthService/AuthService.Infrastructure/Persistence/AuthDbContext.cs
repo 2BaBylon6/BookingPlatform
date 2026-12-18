@@ -9,7 +9,7 @@ namespace Infrastructure.Persistence
         {
         }
         public DbSet<RefreshTokenEntity> RefreshTokens => Set<RefreshTokenEntity>();
-        public DbSet<UserEntity> Users { get; set; }
+        public DbSet<UserEntity> Users => Set<UserEntity>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(

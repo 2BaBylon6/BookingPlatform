@@ -1,15 +1,15 @@
 <Solution>
   <Folder Name="/AuthService/">
     <Project Path="AuthService/AuthService.API/AuthService.API.csproj" />
-  </Folder>
-  <Folder Name="/AuthService/AuthService.Application/">
     <Project Path="AuthService/AuthService.Application/Application.csproj" />
-  </Folder>
-  <Folder Name="/AuthService/AuthService.Domain/">
     <Project Path="AuthService/AuthService.Domain/Domain.csproj" />
-  </Folder>
-  <Folder Name="/AuthService/AuthService.Infrastructure/">
     <Project Path="AuthService/AuthService.Infrastructure/Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/PropertyService/">
+    <Project Path="PropertyService.Infrastructure/PropertyService.Infrastructure.csproj" Id="0415c268-afe7-4f4a-9a82-5db52506bfb9" />
+    <Project Path="PropertyService/PropertyService.API/PropertyService.API.csproj" />
+    <Project Path="PropertyService/PropertyService.Application/PropertyService.Application.csproj" />
+    <Project Path="PropertyService/PropertyService.Domain/PropertyService.Domain.csproj" />
   </Folder>
   <Project Path="BookingPlatform/BookingPlatform.csproj" />
 </Solution>
