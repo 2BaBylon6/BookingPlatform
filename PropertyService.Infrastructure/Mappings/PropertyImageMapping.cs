@@ -1,9 +1,7 @@
 ﻿using CSharpFunctionalExtensions;
 using PropertyService.Domain.Models;
 using PropertyService.Infrastructure.Persistence.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace PropertyService.Infrastructure.Mappings
 {

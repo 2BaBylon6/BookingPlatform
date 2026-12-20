@@ -1,4 +1,6 @@
-﻿namespace PropertyService.Infrastructure.Persistence.Entities
+﻿using PropertyService.Domain.Enums;
+
+namespace PropertyService.Infrastructure.Persistence.Entities
 {
     public class PropertyEntity
     {
@@ -15,8 +17,9 @@
         public decimal PricePerNight { get; set; }
 
         public int MaxGuests { get; set; }
-        public bool Status { get; set; }
+        public PropertyStatus Status { get; set; }
         public DateTimeOffset CreatedAt{ get; set; }
         public List<PropertyImageEntity> Images { get; set; } = [];
+        public bool IsDeleted { get; set; }
     }
 }

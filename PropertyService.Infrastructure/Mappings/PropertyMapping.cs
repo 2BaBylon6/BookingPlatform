@@ -7,7 +7,7 @@ namespace PropertyService.Infrastructure.Mappings
 {
    public static class PropertyMapping
     {
-        public static Result<Property> ToDomain(PropertyEntity entity) 
+        public static Result<Property> ToDomain(this PropertyEntity entity) 
         {
             return Property.EntityToDomain
                 (
@@ -20,16 +20,28 @@ namespace PropertyService.Infrastructure.Mappings
                     entity.MaxGuests,
                     entity.Status,
                     entity.CreatedAt,
-                    PropertyImageEntity.ToDomain(entity.Images)
-                    
+                    entity.Images.Select(i => i.ToDomain().Value).ToList(),
+                    entity.IsDeleted
+
                 );
         }
 
-        public static Result<PropertyEntity> ToEntity(Property property)
+        public static Result<PropertyEntity> ToEntity(this Property domain)
         {
             return new PropertyEntity
             {
-                            
+                Id = domain.Id,
+                OwnerId = domain.OwnerId,
+                Title = domain.Title,
+                Description = domain.Description,
+                City = domain.City,
+                PricePerNight = domain.PricePerNight,
+                MaxGuests = domain.MaxGuests,
+                Status = domain.Status,
+                CreatedAt = domain.CreatedAt,
+                Images = domain.Images.Select(i => i.ToEntity().Value).ToList(),
+                IsDeleted = domain.IsDeleted,
+                
             };
         }
     }

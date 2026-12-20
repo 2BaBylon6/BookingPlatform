@@ -1,4 +1,5 @@
 ﻿using CSharpFunctionalExtensions;
+using PropertyService.Domain.Enums;
 
 namespace PropertyService.Domain.Models
 {
@@ -19,17 +20,20 @@ namespace PropertyService.Domain.Models
         public decimal PricePerNight { get; }
 
         public int MaxGuests { get; }
-        public bool Status { get; }
+        public PropertyStatus Status { get; }
         public DateTimeOffset CreatedAt { get; }
         public List<PropertyImage> Images { get; private set; } = [];
+        public bool IsDeleted { get; private set; }
         private Property() { }
 
         private Property(Guid id, Guid ownerId,
             string title, string description,
             string city, decimal price,
-            int maxGuests, bool status,
+            int maxGuests, PropertyStatus status,
             DateTimeOffset createdAt,
-            List<PropertyImage> image)
+            List<PropertyImage> image,
+            bool isDeleted
+            )
         {
             Id = id;
             OwnerId = ownerId;
@@ -38,8 +42,10 @@ namespace PropertyService.Domain.Models
             City = city;
             PricePerNight = price;
             MaxGuests = maxGuests;
+            Status = status;
             CreatedAt = createdAt;
             Images = image;
+            IsDeleted = isDeleted;
         }
 
         public static Result<Property> Create
@@ -48,6 +54,7 @@ namespace PropertyService.Domain.Models
             string description, string city,
             decimal price, int maxGuests,
             List<PropertyImage> images
+           
             )
         {
             if (string.IsNullOrEmpty(title))
@@ -67,21 +74,26 @@ namespace PropertyService.Domain.Models
                 return Result.Failure<Property>("Вместимость не может быть отрицательной");
 
             return Result.Success(new Property(Guid.NewGuid(), ownerID, title,
-                description, city, price, maxGuests, true, DateTimeOffset.UtcNow, images));
+                description, city, price, maxGuests, 
+                PropertyStatus.Available, DateTimeOffset.UtcNow, images,false));
         }
-
+        public void Delete()
+        {
+            IsDeleted = true;
+        }
         public static Result<Property> EntityToDomain(
             Guid id, Guid ownerId,
             string title, string description,
             string city, decimal price, int maxGuests,
-            bool stasus, DateTimeOffset createdAt, List<PropertyImage> images)
+            PropertyStatus status, DateTimeOffset createdAt, 
+            List<PropertyImage> images,bool isDeleted)
         {
             return Result.Success
                 (
                 new Property
                 (
                     id,ownerId,title, description, city, price,
-                    maxGuests,stasus, createdAt, images
+                    maxGuests, status, createdAt, images,isDeleted
                 )
                 );
         }
